@@ -36,6 +36,23 @@ describe Maglev::SectionComponent do
     end
   end
 
+  context 'when rendering a published page' do
+    let(:component) do
+      described_class.new(
+        parent: page_component,
+        attributes: attributes,
+        definition: definition,
+        templates_root_path: templates_root_path,
+        rendering_mode: :live
+      ).tap { |c| c.view_context = view_context }
+    end
+
+    it 'leaves out the data attributes of the section, its blocks and its settings' do
+      expect(component.dom_data).to eq ''
+      expect(pretty_html(component.render)).not_to include('data-maglev')
+    end
+  end
+
   describe '#render' do
     subject { pretty_html(component.render) }
 

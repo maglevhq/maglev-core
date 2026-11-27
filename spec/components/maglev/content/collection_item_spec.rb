@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 describe Maglev::Content::CollectionItem do
-  let(:section_component) { instance_double('Maglev::SectionComponent', id: 'my-section') }
+  let(:section_component) { instance_double('Maglev::SectionComponent', id: 'my-section', live?: false) }
   let(:setting) do
     double('Maglev::Section::Setting', id: 'product', label: 'Product', type: 'collection_item',
                                        options: { collection_id: 'products' })
