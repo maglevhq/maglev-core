@@ -55,6 +55,10 @@ module Maglev
       end
     end
 
+    def theme_path
+      Rails.root.join(Rails.application.config.maglev.theme_path)
+    end
+
     def parent_controller_class
       (config.parent_controller.presence || 'ApplicationController').constantize
     end
