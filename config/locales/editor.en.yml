@@ -17,6 +17,8 @@ en:
           discard_draft: "Discard draft"
           discard_draft_confirm: "Are you sure you want to discard the draft changes?"
           publish_confirm: "Are you sure you want to publish this page?"
+          unpublish: "Unpublish"
+          unpublish_confirm: "Are you sure you want to unpublish this page? Its address will no longer answer, but you can publish it again."
         save_button:
           default: "Save"
           in_progress: "Saving..."
