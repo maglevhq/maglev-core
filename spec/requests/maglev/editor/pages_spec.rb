@@ -99,5 +99,26 @@ describe 'Maglev::Editor::Pages', type: :request do
         expect(response).to be_redirect
       end.to change(Maglev::Page, :count).by(-1)
     end
+
+    context 'when the page is published' do
+      before do
+        allow(Maglev.local_themes).to receive(:first).and_return(theme)
+        Maglev::PublishService.call(theme: theme, site: site, page: page)
+      end
+
+      it 'keeps the page, and asks for it to be unpublished first' do
+        expect do
+          delete "/maglev/editor/en/#{home_page.id}/pages/#{page.id}"
+        end.not_to change(Maglev::Page, :count)
+        expect(response).to redirect_to("/maglev/editor/en/#{home_page.id}/pages")
+        expect(flash[:alert]).to eq('Unpublish the page before deleting it.')
+      end
+
+      it "doesn't offer to delete it" do
+        get "/maglev/editor/en/#{home_page.id}/pages"
+
+        expect(response.body).not_to include(%(action="/maglev/editor/en/#{home_page.id}/pages/#{page.id}"))
+      end
+    end
   end
 end
