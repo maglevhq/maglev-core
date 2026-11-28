@@ -148,6 +148,7 @@ es:
         confirm_destroy: "¿Estás seguro?"
         uploader:
           wrong_files: "Asegúrate de que el tamaño de cada imagen no sea mayor que %{limit}."
+          wrong_file_types: "Asegúrate de que cada imagen sea de uno de estos tipos: %{types}."
           upload_button:
             default: "Subir imágenes"
             in_progress: "Subiendo..."            

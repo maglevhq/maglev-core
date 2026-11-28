@@ -148,6 +148,7 @@ ar:
         confirm_destroy: "هل أنت متأكد؟"
         uploader:
           wrong_files: "تأكد من أن حجم كل صورة لا يتجاوز %{limit}."
+          wrong_file_types: "تأكد من أن كل صورة من أحد هذه الأنواع: %{types}."
           upload_button:
             default: "رفع الصور"
             in_progress: "جاري الرفع..."            

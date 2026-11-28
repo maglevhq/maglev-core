@@ -8,7 +8,9 @@ export default class extends Controller {
     createPath: String,
     refreshPath: String,
     maxsize: Number,
+    accept: String,
     tooBigErrorMessage: String,
+    wrongTypeErrorMessage: String,
   }
 
   connect() {
@@ -20,6 +22,12 @@ export default class extends Controller {
   }
 
   onFilesSelected() {    
+    const files = Array.from(this.fileInputTarget.files)
+    if (!files.every((file) => this.acceptedType(file))) {
+      alert(this.wrongTypeErrorMessageValue)
+      return
+    }
+
     const allowedFiles = this.allowedFiles()
     if (allowedFiles) {
       this.buttonTarget.disabled = true
@@ -57,11 +65,19 @@ export default class extends Controller {
     const files = this.fileInputTarget.files
     for (var i = 0; i < files.length; i++) {
       const file = files[i]
-      if (file && file.size < this.maxsizeValue) {
+      // No limit is given as 0
+      if (file && (!this.maxsizeValue || file.size <= this.maxsizeValue)) {
         allowedFiles.push(file)
       } else return false
     }
     return allowedFiles
+  }
+
+  // The file dialog's filter can be switched off, so a file it should have hidden can still be chosen
+  acceptedType(file) {
+    return this.acceptValue.split(',').some((type) =>
+      type.endsWith('/*') ? file.type.startsWith(type.slice(0, -1)) : file.type === type
+    )
   }
 
   reloadFrameTag() {

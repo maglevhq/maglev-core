@@ -8,7 +8,7 @@ module Maglev
                       :collections, :is_authenticated, :ui_locale, :default_site_locales,
                       :static_pages, :reserved_paths, :parent_controller,
                       :admin_username, :admin_password, # legacy config
-                      :tailwindcss_folders, :pagination) do
+                      :tailwindcss_folders, :pagination, :asset_max_byte_size, :asset_content_types) do
     # custom setter + helpers for the pagination config
     def pagination=(value)
       self[:pagination] = if value.is_a?(Hash)

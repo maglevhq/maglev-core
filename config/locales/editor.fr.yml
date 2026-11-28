@@ -148,6 +148,7 @@ fr:
         confirm_destroy: "Êtes-vous sûr ?"
         uploader:
           wrong_files: "Assurez-vous que la taille de chaque image ne soit pas supérieure à %{limit}."
+          wrong_file_types: "Assurez-vous que chaque image est de l'un de ces types : %{types}."
           upload_button:
             default: "Télécharger des images"
             in_progress: "Téléchargement..."            

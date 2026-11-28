@@ -15,6 +15,11 @@
         og_image_url: "og:image"
     errors:
       models:
+        maglev/asset:
+          attributes:
+            file:
+              too_big: "excede o tamanho máximo"
+              wrong_type: "não é um tipo de imagem aceito"
         maglev/page_path:
           attributes:
             value:
