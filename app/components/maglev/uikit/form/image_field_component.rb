@@ -4,19 +4,26 @@ module Maglev
   module Uikit
     module Form
       class ImageFieldComponent < Maglev::Uikit::BaseComponent
-        attr_reader :label, :name, :search_path, :alt_text
+        attr_reader :label, :name, :search_path, :alt_text, :focal_point
 
-        def initialize(name:, search_path:, options:, alt_text: nil)
+        # focal_point: the names and values of the inputs holding the point, as percentages of the image's width and
+        # height, that stays in view when the site crops the image
+        def initialize(name:, search_path:, options:, alt_text: nil, focal_point: nil)
           @name = name
           @search_path = search_path
           @value = options[:value]
           @label = options[:label]
           @alt_text = alt_text
+          @focal_point = focal_point
           @spread_fields = options[:spread_fields] || false
         end
 
         def alt_text?
           alt_text.present?
+        end
+
+        def focal_point?
+          focal_point.present?
         end
 
         def dom_id
