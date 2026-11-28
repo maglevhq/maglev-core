@@ -21,7 +21,8 @@ module Maglev
     end
 
     def fetch_pages
-      Maglev::Page.all.visible.order(created: :asc)
+      # a page that isn't published answers 404, so it has no place in the sitemap
+      Maglev::Page.all.visible.where.not(published_at: nil).order(created: :asc)
     end
 
     def verify_request_format!

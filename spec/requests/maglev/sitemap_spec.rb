@@ -13,7 +13,14 @@ RSpec.describe 'Maglev::SitemapController', type: :request do
   end
 
   describe 'GET /sitemap.xml' do
-    it 'renders a XML output' do
+    before do
+      allow(Maglev.local_themes).to receive(:first).and_return(theme)
+      Maglev::Page.where.not(id: Maglev::Page.by_path('empty').select(:id)).find_each do |page|
+        Maglev::PublishService.call(theme: theme, site: site, page: page)
+      end
+    end
+
+    it 'renders a XML output of the published pages' do
       get '/sitemap.xml', as: :xml
       expect(response.body.strip).to eq(<<~XML
         <?xml version="1.0" encoding="UTF-8"?>
@@ -29,12 +36,6 @@ RSpec.describe 'Maglev::SitemapController', type: :request do
             <lastmod>#{Time.zone.now.strftime('%Y-%m-%d')}</lastmod>
             <xhtml:link rel="alternate" hreflang="en" href="http://www.example.com/about-us"/>
             <xhtml:link rel="alternate" hreflang="fr" href="http://www.example.com/fr/about-us"/>
-          </url>
-          <url>
-            <loc>http://www.example.com/empty</loc>
-            <lastmod>#{Time.zone.now.strftime('%Y-%m-%d')}</lastmod>
-            <xhtml:link rel="alternate" hreflang="en" href="http://www.example.com/empty"/>
-            <xhtml:link rel="alternate" hreflang="fr" href="http://www.example.com/fr/empty"/>
           </url>
         </urlset>
       XML
