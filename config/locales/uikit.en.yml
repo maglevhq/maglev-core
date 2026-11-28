@@ -7,6 +7,7 @@ en:
           replace_button: "Replace image"
           clear_button: "Clear"
           alt_text_placeholder: "Alt text to help search engines"
+          focal_point_hint: "Click the image to choose the part that stays in view when it is cropped."
         link:
           placeholder: "Please click to select a link"
           text_placeholder: "Enter the text of the link"

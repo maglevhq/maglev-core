@@ -7,6 +7,7 @@
           replace_button: "Substituir imagem"
           clear_button: "Limpar"
           alt_text_placeholder: "Texto alternativo para ajudar os motores de busca"
+          focal_point_hint: "Clique na imagem para escolher a parte que continua visível quando ela é recortada."
         link:
           placeholder: "Por favor clique para selecionar um link"
           text_placeholder: "Digite o texto do link"
