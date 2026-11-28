@@ -42,8 +42,17 @@ module Maglev
         source.save!
       end
 
+      # In a section whose blocks are a tree, the block's children, and theirs, go with it: left in the content, they
+      # would never be drawn, yet would still count against their type's limit.
       def delete_section_block(source)
-        find_blocks(source).delete_if { |block| block['id'] == block_id }
+        blocks = find_blocks(source)
+        ids = with_descendants(blocks, [block_id])
+        blocks.delete_if { |block| ids.include?(block['id']) }
+      end
+
+      def with_descendants(blocks, ids)
+        children = blocks.select { |block| ids.include?(block['parent_id']) }.pluck('id') - ids
+        children.empty? ? ids : with_descendants(blocks, ids + children)
       end
     end
   end
