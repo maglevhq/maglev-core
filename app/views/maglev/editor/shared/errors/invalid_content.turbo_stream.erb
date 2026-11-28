@@ -8,8 +8,8 @@
       <% problems.each do |problem| %>
         <li>
           <%= link_to problem.block_id ? edit_editor_section_block_path(problem.section_id, problem.block_id, maglev_editing_route_context) : edit_editor_section_path(problem.section_id, maglev_editing_route_context),
-            class: 'block rounded-md px-3 py-2 bg-red-50 hover:bg-red-100 transition-colors duration-200',
-            data: { turbo_frame: '_top' } do %>
+            class: 'block rounded-md px-3 py-2 bg-gray-50 hover:bg-gray-100 transition-colors duration-200',
+            data: { turbo_frame: '_top', action: 'click->uikit-modal#close' } do %>
             <span class="block font-semibold text-gray-800"><%= problem.label %></span>
             <span class="block text-red-700"><%= problem.message %></span>
           <% end %>
