@@ -53,7 +53,7 @@ describe 'Maglev::Editor::Publication', type: :request do
     end
   end
 
-  describe 'DELETE /maglev/editor/:locale/:page_id/publication' do
+  describe 'DELETE /maglev/editor/:context/:page_id/publication' do
     let(:about_page) { create(:page, title: 'Our team', path: 'our-team') }
 
     before { Maglev::PublishService.call(theme: theme, site: site, page: home_page) }
@@ -75,6 +75,28 @@ describe 'Maglev::Editor::Publication', type: :request do
       get "/maglev/editor/en/#{about_page.id}/sections"
 
       expect(response.body).not_to include('Unpublish')
+    end
+
+    context 'when the unpublish service refuses' do
+      let(:problems) do
+        [Maglev::Errors::InvalidContent::Problem.new(section_id: 'abc', label: 'Our team, Hero',
+                                                     message: 'Links to this page', page_id: about_page.id)]
+      end
+
+      before do
+        refusal = ->(**) { raise Maglev::Errors::InvalidContent.new(problems, action: :unpublish) }
+        allow(Maglev.config).to receive(:services).and_return(unpublish_page: refusal)
+      end
+
+      it 'lists each problem with a link to the section on the page that holds it' do
+        delete "/maglev/editor/en/#{home_page.id}/publication", as: :turbo_stream
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include('This page can&#39;t be unpublished yet', 'Our team, Hero',
+                                         'Links to this page')
+        expect(response.body).to include(%(href="/maglev/editor/en/#{about_page.id}/sections/abc/edit"))
+        expect(home_page.reload).to be_published
+      end
     end
   end
 end

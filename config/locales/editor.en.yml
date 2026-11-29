@@ -221,9 +221,14 @@ en:
           message: "You're not permitted to do this. Check with your administrator."
           button: "Close"
         invalid_content:
-          title: "This page can't be published yet"
-          message: "Fix these first, then publish again."
-          button: "Close"
+          publish:
+            title: "This page can't be published yet"
+            message: "Fix these first, then publish again."
+            button: "Close"
+          unpublish:
+            title: "This page can't be unpublished yet"
+            message: "Fix these first, then unpublish again."
+            button: "Close"
         standard_error:
           title: "Oops 😬"
           message: "Something went wrong. Please try again later or contact support."

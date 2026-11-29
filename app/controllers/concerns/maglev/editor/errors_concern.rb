@@ -40,8 +40,8 @@ module Maglev
       def handle_invalid_content(error)
         respond_to do |format|
           format.turbo_stream do
-            render 'maglev/editor/shared/errors/invalid_content', locals: { problems: error.problems },
-                                                                  status: :unprocessable_content
+            render 'maglev/editor/shared/errors/invalid_content',
+                   locals: { problems: error.problems, action: error.action }, status: :unprocessable_content
           end
           format.html { raise(error) }
         end
