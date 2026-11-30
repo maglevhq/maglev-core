@@ -35,7 +35,7 @@ const MaglevLink = Link.extend({
 
 export default class extends Controller {
   static targets = ['editor', 'hiddenInput', 'button', 'blockButton', 'tableButton']
-  static values = { inputName: String, content: String, lineBreak: Boolean, tables: Boolean, editLinkPath: String }
+  static values = { inputName: String, content: String, lineBreak: Boolean, tables: Boolean, formats: Array, editLinkPath: String }
 
   connect() {
     this.buildEditor()
@@ -76,10 +76,19 @@ export default class extends Controller {
     this.editor = null
   }
 
+  // Only the formats the setting offers are in the editor, so what is pasted into it loses the others too
   buildExtensions() {
+    const marks = {
+      bold: Bold,
+      italic: Italic,
+      underline: Underline,
+      strikethrough: Strike,
+      superscript: Superscript,
+      link: MaglevLink.configure({ openOnClick: false, target: null }),
+    }
     const extensions = [
-      Document, Text, Paragraph, History, Bold, Italic, Underline, Strike, Superscript,
-      MaglevLink.configure({ openOnClick: false, target: null }),
+      Document, Text, Paragraph, History,
+      ...Object.entries(marks).filter(([name]) => this.offers(name)).map(([, mark]) => mark),
     ]
     // Line break (ie: <br> instead of <p>)
     if (this.lineBreakValue) {
@@ -92,15 +101,28 @@ export default class extends Controller {
       })
       extensions.push(customHardBreak)
     } else {
-      extensions.push(
-        Blockquote, CodeBlock, ListItem, BulletList, OrderedList,
-        Heading.configure({ levels: [2, 3, 4] })
-      )
+      extensions.push(...this.blockExtensions())
       if (this.tablesValue) {
         extensions.push(Table.configure({ resizable: false }), TableRow, TableHeader, TableCell)
       }
     }
     return extensions
+  }
+
+  blockExtensions() {
+    const extensions = []
+    if (this.offers('blockquote')) extensions.push(Blockquote)
+    if (this.offers('code_block')) extensions.push(CodeBlock)
+    if (this.offers('unordered_list') || this.offers('ordered_list')) extensions.push(ListItem)
+    if (this.offers('unordered_list')) extensions.push(BulletList)
+    if (this.offers('ordered_list')) extensions.push(OrderedList)
+    const levels = [2, 3, 4].filter(level => this.offers(`heading_${level}`))
+    if (levels.length) extensions.push(Heading.configure({ levels }))
+    return extensions
+  }
+
+  offers(format) {
+    return this.formatsValue.includes(format)
   }
 
   getHTML(editor) {

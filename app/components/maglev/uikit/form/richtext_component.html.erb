@@ -8,6 +8,7 @@
     uikit_form_richtext_content_value: value,
     uikit_form_richtext_line_break_value: line_break?,
     uikit_form_richtext_tables_value: tables?,
+    uikit_form_richtext_formats_value: formats.to_json,
     uikit_form_richtext_edit_link_path_value: edit_link_path,
     action: build_data_action("dispatcher:link-selected-#{dom_id}@window->uikit-form-richtext#setLink")
   }) do %>
@@ -22,7 +23,7 @@
   <%= hidden_field_tag name, value, data: { uikit_form_richtext_target: 'hiddenInput' } %>
 
   <div class="relative flex flex-col">
-    <%= render Maglev::Uikit::Form::Richtext::ToolbarComponent.new(line_break: line_break?, tables: tables?) %>
+    <%= render Maglev::Uikit::Form::Richtext::ToolbarComponent.new(line_break: line_break?, tables: tables?, formats: formats) %>
 
     <div data-uikit-form-richtext-target="editor"></div>
   </div>
