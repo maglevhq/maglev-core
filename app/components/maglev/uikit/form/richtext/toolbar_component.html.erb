@@ -20,4 +20,13 @@
     <% button_group.with_button(name: 'unordered_list', icon: 'text_unorderd_list') %>
     <% button_group.with_button(name: 'ordered_list', icon: 'text_ordered_list') %>
   <% end unless line_break? %>
+
+  <%= render Maglev::Uikit::Form::Richtext::ButtonGroupComponent.new do |button_group| %>
+    <% button_group.with_button(name: 'table', icon: 'text_table', action_name: 'insertTable', label: t('maglev.uikit.form.richtext.insert_table')) %>
+    <% button_group.with_button(name: 'table_row', icon: 'text_table_insert_row', action_name: 'addRowAfter', label: t('maglev.uikit.form.richtext.add_row'), table_only: true) %>
+    <% button_group.with_button(name: 'table_column', icon: 'text_table_insert_column', action_name: 'addColumnAfter', label: t('maglev.uikit.form.richtext.add_column'), table_only: true) %>
+    <% button_group.with_button(name: 'table_delete_row', icon: 'text_table_delete_row', action_name: 'deleteRow', label: t('maglev.uikit.form.richtext.delete_row'), table_only: true) %>
+    <% button_group.with_button(name: 'table_delete_column', icon: 'text_table_delete_column', action_name: 'deleteColumn', label: t('maglev.uikit.form.richtext.delete_column'), table_only: true) %>
+    <% button_group.with_button(name: 'table_delete', icon: 'delete_bin', action_name: 'deleteTable', label: t('maglev.uikit.form.richtext.delete_table'), table_only: true) %>
+  <% end if tables? %>
 </div>

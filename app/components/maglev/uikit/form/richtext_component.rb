@@ -29,6 +29,11 @@ module Maglev
           options[:line_break] || false
         end
 
+        # Tables hold paragraphs in their cells, so a text of line breaks has none
+        def tables?
+          (options[:tables] && !line_break?) || false
+        end
+
         def edit_link_path
           options[:edit_link_path]
         end

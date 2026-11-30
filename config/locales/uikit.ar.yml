@@ -10,5 +10,12 @@ ar:
         link:
           placeholder: "يرجى النقر لاختيار رابط"
           text_placeholder: "أدخل نص الرابط"
+        richtext:
+          insert_table: "إدراج جدول"
+          add_row: "إضافة صف أدناه"
+          add_column: "إضافة عمود بعد هذا العمود"
+          delete_row: "حذف الصف"
+          delete_column: "حذف العمود"
+          delete_table: "حذف الجدول"
         combobox:
           placeholder: "اختر عنصر"

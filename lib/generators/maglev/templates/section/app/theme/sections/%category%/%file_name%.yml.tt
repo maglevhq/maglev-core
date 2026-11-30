@@ -29,6 +29,7 @@ settings:
   <%- when 'text' -%>
   # html: true
   # line_break: true
+  # tables: true # with html, and without line_break
   # nb_rows: 5
   <%- when 'link' -%>
   with_text: true
@@ -62,6 +63,7 @@ blocks:<%- if blocks.blank? -%> []
     <%- when 'text' -%>
     # html: true
     # line_break: true
+    # tables: true # with html, and without line_break
     # nb_rows: 5
     <%- when 'link' -%>
     with_text: true

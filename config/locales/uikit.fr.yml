@@ -10,5 +10,12 @@ fr:
         link:
           placeholder: "Veuillez cliquer pour sélectionner un lien"
           text_placeholder: "Entrez le texte du lien"
+        richtext:
+          insert_table: "Insérer un tableau"
+          add_row: "Ajouter une ligne en dessous"
+          add_column: "Ajouter une colonne à droite"
+          delete_row: "Supprimer la ligne"
+          delete_column: "Supprimer la colonne"
+          delete_table: "Supprimer le tableau"
         combobox:
           placeholder: "Sélectionner un élément"
