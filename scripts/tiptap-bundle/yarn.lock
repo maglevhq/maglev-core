@@ -339,6 +339,11 @@
   resolved "https://registry.yarnpkg.com/@tiptap/extension-superscript/-/extension-superscript-3.6.2.tgz#2bd7dd53cb1d5c6e5c4bfa24d1833519a3465bc5"
   integrity sha512-DbxTVrbX6cYSn8vSQ0kScgJ37x3EzNX6a83XO1OhByH3pH1oPqZyzBtLLNt5ocaMFQHEGawhwoGjNpzOCSoajA==
 
+"@tiptap/extension-table@3.6.2":
+  version "3.6.2"
+  resolved "https://registry.yarnpkg.com/@tiptap/extension-table/-/extension-table-3.6.2.tgz#983a197b4f917d58a48705639801122740862951"
+  integrity sha512-ozRPpxTXrYABTU/zQq3JlytUUXvQDaEcl19YUR1mL/7Ctf4zRBvSnBHCuP/1Cu+4oHX4zdako/G++Z5qJxa65A==
+
 "@tiptap/extension-text@3.6.2":
   version "3.6.2"
   resolved "https://registry.yarnpkg.com/@tiptap/extension-text/-/extension-text-3.6.2.tgz#77313173a9f91208e40d298bc2d40b39371b8fca"

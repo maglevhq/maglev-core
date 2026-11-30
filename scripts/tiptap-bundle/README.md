@@ -31,6 +31,7 @@ The bundle includes:
 - `@tiptap/extension-paragraph`
 - `@tiptap/extension-strike`
 - `@tiptap/extension-superscript`
+- `@tiptap/extension-table`
 - `@tiptap/extension-text`
 - `@tiptap/extension-underline`
 
