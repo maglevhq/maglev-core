@@ -30,6 +30,8 @@ module Maglev
       return false if !canonical_path || params[:path] == canonical_path
 
       next_path = maglev_rendering_mode == :editor ? site_preview_path(path: canonical_path) : "/#{canonical_path}"
+      # keep the query string, such as campaign parameters, of a link to the old path
+      next_path = "#{next_path}?#{request.query_string}" if request.query_string.present?
       redirect_to next_path, status: :moved_permanently
 
       true

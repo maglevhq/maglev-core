@@ -85,6 +85,12 @@ RSpec.describe 'Maglev::PublishedPagePreviewController', type: :request do
         get '/contact'
         expect(response).to redirect_to('/contact-us')
       end
+
+      it 'keeps the query string, such as campaign parameters, when redirecting' do
+        get '/contact?utm_source=newsletter&utm_medium=email'
+        expect(response).to have_http_status(:moved_permanently)
+        expect(response).to redirect_to('/contact-us?utm_source=newsletter&utm_medium=email')
+      end
     end
 
     context 'requesting a non-existent page' do
