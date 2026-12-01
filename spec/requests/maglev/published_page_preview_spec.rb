@@ -92,5 +92,24 @@ RSpec.describe 'Maglev::PublishedPagePreviewController', type: :request do
         expect { get '/does-not-exist' }.to raise_error(ActionController::RoutingError)
       end
     end
+
+    context 'when the app answers a missing page itself, such as with a redirect' do
+      before do
+        allow_any_instance_of(Maglev::PublishedPagePreviewController).to receive(:content_not_found!) do |controller|
+          controller.redirect_to '/somewhere-else'
+        end
+      end
+
+      it 'answers a page that does not exist as the app says' do
+        get '/does-not-exist'
+        expect(response).to redirect_to('/somewhere-else')
+      end
+
+      it 'answers a page that has never been published as the app says' do
+        create(:page, title: 'Draft', path: 'draft')
+        get '/draft'
+        expect(response).to redirect_to('/somewhere-else')
+      end
+    end
   end
 end

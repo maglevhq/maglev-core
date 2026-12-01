@@ -8,7 +8,7 @@ module Maglev
     before_action :fetch_maglev_site
     around_action :extract_content_locale
 
-    rescue_from Maglev::Errors::UnpublishedPage, with: :content_not_found!
+    rescue_from(Maglev::Errors::UnpublishedPage) { content_not_found! }
 
     helper Maglev::PagePreviewHelper
 
