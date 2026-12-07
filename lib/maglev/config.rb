@@ -3,7 +3,7 @@
 module Maglev
   DEFAULT_PAGINATION = { pages: -1, assets: 16 }.freeze
 
-  Config = Struct.new(:primary_color, :title, :favicon, :logo, :back_action,
+  Config = Struct.new(:primary_color, :title, :favicon, :logo, :back_action, :sidebar_links,
                       :site_publishable, :uploader, :preview_host, :asset_host, :services,
                       :collections, :is_authenticated, :ui_locale, :default_site_locales,
                       :static_pages, :reserved_paths, :parent_controller,
