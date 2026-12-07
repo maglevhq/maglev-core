@@ -17,5 +17,17 @@ describe 'Maglev::Editor::Home', type: :request do
       get "/maglev/editor/en/#{home_page.id}"
       expect(response).to be_successful
     end
+
+    context 'the developer has added a link to the sidebar' do
+      before { Maglev.config.sidebar_links = [{ label: 'Coffee', icon: 'external_link', path: :nocoffee_path }] }
+      after { Maglev.config.sidebar_links = [] }
+
+      it 'links to it from the sidebar' do
+        get "/maglev/editor/en/#{home_page.id}"
+        expect(response.body).to include('href="/nocoffee_site"')
+          .and include('title="Coffee"')
+          .and include('data-turbo="false"')
+      end
+    end
   end
 end

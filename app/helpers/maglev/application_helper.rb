@@ -102,6 +102,28 @@ module Maglev
       end
     end
 
+    def maglev_editor_sidebar_links
+      Array(maglev_config.sidebar_links).map do |link|
+        {
+          label: link[:label].is_a?(Proc) ? instance_exec(maglev_site, &link[:label]) : link[:label],
+          icon: link[:icon],
+          path: maglev_editor_sidebar_link_path(link[:path]),
+          position: link[:position] || :top
+        }
+      end
+    end
+
+    def maglev_editor_sidebar_link_path(path)
+      case path
+      when Symbol
+        main_app.public_send(path)
+      when Proc
+        instance_exec(maglev_site, &path)
+      else
+        path
+      end
+    end
+
     def maglev_primary_hex_color
       color = maglev_config.primary_color
       if color =~ /^\#(\d)(\d)(\d)$/
