@@ -27,6 +27,11 @@ describe Maglev::ClonePage do
       expect(Maglev::SectionsContentStore.last.sections.size).to eq 2
     end
 
+    it 'gives the copy the same og:type' do
+      page.update!(og_type: 'article')
+      expect(subject.og_type).to eq 'article'
+    end
+
     # rubocop:disable Style/StringHashKeys
     context 'multi-locales' do
       before { Maglev::I18n.with_locale(:fr) { page.update!(title: 'Accueil', path: 'index') } }

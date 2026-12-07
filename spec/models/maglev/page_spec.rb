@@ -36,6 +36,28 @@ RSpec.describe Maglev::Page, type: :model do
     end
   end
 
+  describe '#og_type' do
+    it 'is website when none is chosen' do
+      expect(build(:page).og_type).to eq 'website'
+    end
+
+    it 'is the one chosen' do
+      expect(build(:page, og_type: 'article').og_type).to eq 'article'
+    end
+
+    it 'refuses a type other than website or article' do
+      page = build(:page, og_type: 'video')
+      expect(page).not_to be_valid
+      expect(page.errors[:og_type]).to be_present
+    end
+
+    it 'is website for a published page whose payload has none' do
+      page = build(:page, :published, og_type: 'article', published_payload: { layout_id: 'default' })
+      page.apply_published_payload
+      expect(page.og_type).to eq 'website'
+    end
+  end
+
   describe '#published?' do
     let(:page) { build(:page) }
 
@@ -102,6 +124,7 @@ end
 #  og_description_translations   :jsonb
 #  og_image_url_translations     :jsonb
 #  og_title_translations         :jsonb
+#  og_type                       :string
 #  published_at                  :datetime
 #  published_payload             :jsonb
 #  sections_translations         :jsonb

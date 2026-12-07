@@ -39,7 +39,8 @@ describe Maglev::PublishService do
         meta_description_translations: {},
         og_title_translations: {},
         og_description_translations: {},
-        og_image_url_translations: {}
+        og_image_url_translations: {},
+        og_type: 'website'
       }.with_indifferent_access)
     end
 
@@ -52,7 +53,8 @@ describe Maglev::PublishService do
         meta_description_translations: {},
         og_title_translations: {},
         og_description_translations: {},
-        og_image_url_translations: {}
+        og_image_url_translations: {},
+        og_type: 'website'
       }.with_indifferent_access)
     end
   end

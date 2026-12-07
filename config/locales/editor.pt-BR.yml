@@ -74,6 +74,9 @@
             main: "Principal"
             seo: "SEO"          
           layout_prompt: "Selecionar um layout"
+          og_types:
+            website: "Site"
+            article: "Artigo"
       sections:
         breadcrumb: "Seções"
         index:

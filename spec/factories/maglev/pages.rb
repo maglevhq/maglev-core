@@ -10,6 +10,7 @@
 #  og_description_translations   :jsonb
 #  og_image_url_translations     :jsonb
 #  og_title_translations         :jsonb
+#  og_type                       :string
 #  published_at                  :datetime
 #  published_payload             :jsonb
 #  sections_translations         :jsonb

@@ -63,7 +63,7 @@ module Maglev::Page::PublishableConcern
 
   def published_payload_core_attributes
     %w[layout_id title_translations seo_title_translations meta_description_translations og_title_translations
-       og_description_translations og_image_url_translations]
+       og_description_translations og_image_url_translations og_type]
   end
 end
 # rubocop:enable Style/ClassAndModuleChildren
