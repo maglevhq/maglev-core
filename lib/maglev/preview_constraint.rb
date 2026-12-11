@@ -24,8 +24,10 @@ module Maglev
       URI.parse(Maglev.config.preview_host).host # make sure we get only the host here
     end
 
+    # An Accept of */* alone, as uptime monitors and most crawlers send, gives a format with no symbol, equal to
+    # Mime::ALL but not Mime::ALL itself, so neither its symbol nor all? tells it apart
     def accepted_format?(request)
-      %i[html xml].include?(request.format.symbol)
+      request.format == Mime::ALL || %i[html xml].include?(request.format.symbol)
     end
 
     def crawler?(request)
