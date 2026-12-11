@@ -10,6 +10,7 @@
 #  og_description_translations   :jsonb
 #  og_image_url_translations     :jsonb
 #  og_title_translations         :jsonb
+#  og_type                       :string
 #  published_at                  :datetime
 #  published_payload             :jsonb
 #  sections_translations         :jsonb
@@ -26,6 +27,9 @@
 #
 module Maglev
   class Page < ApplicationRecord
+    # The og:type a page can have, the first being what a page has when none is chosen
+    OG_TYPES = %w[website article].freeze
+
     ## concerns ##
     include Maglev::Translatable
     include Maglev::Page::PathConcern
@@ -46,6 +50,7 @@ module Maglev
 
     ## validations ##
     validates :layout_id, presence: true
+    validates :og_type, inclusion: { in: OG_TYPES }, allow_nil: true
 
     ## scopes ##
     scope :home, ->(locale = nil) { by_path('index', locale) }
@@ -66,6 +71,10 @@ module Maglev
 
     def static?
       false
+    end
+
+    def og_type
+      super.presence || OG_TYPES.first
     end
 
     def translate_in(locale, source_locale)

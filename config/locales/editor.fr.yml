@@ -74,6 +74,9 @@ fr:
             main: "Principal"
             seo: "SEO"          
           layout_prompt: "Sélectionner une mise en page"
+          og_types:
+            website: "Site web"
+            article: "Article"
       sections:
         breadcrumb: "Sections"
         index:

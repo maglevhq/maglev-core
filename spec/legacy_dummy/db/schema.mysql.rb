@@ -12,7 +12,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 20_260_114_112_058) do
+ActiveRecord::Schema[7.2].define(version: 20_261_207_072_147) do
   create_table 'accounts', charset: 'utf8mb4', collation: 'utf8mb4_unicode_ci', force: :cascade do |t|
     t.string 'email'
     t.string 'password_digest'
@@ -80,6 +80,7 @@ ActiveRecord::Schema[7.2].define(version: 20_260_114_112_058) do
     t.json 'sections_translations'
     t.integer 'lock_version'
     t.json 'og_title_translations'
+    t.string 'og_type'
     t.json 'og_description_translations'
     t.json 'og_image_url_translations'
     t.datetime 'published_at', precision: nil
