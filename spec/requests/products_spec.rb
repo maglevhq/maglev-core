@@ -27,7 +27,8 @@ RSpec.describe 'Maglev::PagePreviewController', type: :request do
       expect_element_text(title_element, 'My awesome product')
 
       # Check the navbar section
-      expect_element_present(doc, 'div[data-maglev-section-type="navbar"]')
+      navbar_div = expect_element_present(doc, 'div[id^="section-"]')
+      expect(navbar_div.to_html).not_to include('data-maglev')
 
       # Check the main heading
       h1_element = expect_element_present(doc, 'h1')

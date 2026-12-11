@@ -5,7 +5,7 @@ module Maglev
     include TagHelper
 
     extend Forwardable
-    def_delegators :section, :site, :page, :config
+    def_delegators :section, :site, :page, :config, :live?
 
     attr_reader :section, :id, :name, :type, :settings, :attributes, :definition
     attr_accessor :children
@@ -35,11 +35,15 @@ module Maglev
 
     # rubocop:disable Rails/OutputSafety
     def dom_data
+      return '' if live?
+
       "data-maglev-block-id=\"#{id}\"".html_safe
     end
     # rubocop:enable Rails/OutputSafety
 
     def tag_data
+      return {} if live?
+
       { maglev_block_id: id }
     end
 

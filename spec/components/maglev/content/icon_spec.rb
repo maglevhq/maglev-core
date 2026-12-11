@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 describe Maglev::Content::Icon do
-  let(:section_component) { double('Maglev::SectionComponent', id: 'my-section') }
+  let(:section_component) { double('Maglev::SectionComponent', id: 'my-section', live?: false) }
   let(:instance) { described_class.new(section_component, content, setting) }
   let(:content) { 'fancy-icon-class' }
   let(:setting) do
