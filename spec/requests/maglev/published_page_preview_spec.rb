@@ -72,6 +72,24 @@ RSpec.describe 'Maglev::PublishedPagePreviewController', type: :request do
           expect(response.body).to include('<title>Default - Home</title>')
         end
       end
+
+      describe 'Given another crawler or an uptime monitor accepts any format' do
+        let(:user_agent) { 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' }
+        it 'renders the index page' do
+          get '/', headers: headers
+          expect(response.body).to include('<title>Default - Home</title>')
+        end
+      end
+    end
+
+    describe 'Given a client asks only for a format other than HTML' do
+      # rubocop:disable Style/StringHashKeys
+      let(:headers) { { 'HTTP_ACCEPT' => 'application/json' } }
+      # rubocop:enable Style/StringHashKeys
+
+      it 'returns a 404' do
+        expect { get '/', headers: headers }.to raise_error(ActionController::RoutingError)
+      end
     end
 
     context 'rendering a page from its old path' do
