@@ -3,13 +3,16 @@
     'cursor-pointer px-2 py-2 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-editor-primary/50 focus:ring-inset focus:ring bg-gray-100',
     'first:rounded-s-sm',
     'last:rounded-e-sm',
-    '[&.active]:bg-gray-600 [&.active]:hover:bg-gray-600 [&.active]:text-white'
+    '[&.active]:bg-gray-600 [&.active]:hover:bg-gray-600 [&.active]:text-white',
+    { 'hidden' => table_only? }
   ),
   type: 'button', 
+  title: label,
+  aria: { label: label },
   data: { 
     name: name,
     action: "click->uikit-form-richtext##{action_name}",
-    'uikit-form-richtext-target': "button"
+    'uikit-form-richtext-target': table_only? ? 'tableButton' : 'button'
   }
   ) do %>
   <%= render Maglev::Uikit::IconComponent.new(name: icon) %>

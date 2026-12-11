@@ -1,5 +1,5 @@
 import { Controller } from '@hotwired/stimulus'
-import { Editor, Document, Text, Paragraph, Heading, Blockquote, CodeBlock, History, Bold, Italic, Underline, Strike, Superscript, HardBreak, Link, ListItem, BulletList, OrderedList } from 'tiptap'
+import { Editor, Document, Text, Paragraph, Heading, Blockquote, CodeBlock, History, Bold, Italic, Underline, Strike, Superscript, HardBreak, Link, ListItem, BulletList, OrderedList, Table, TableRow, TableHeader, TableCell } from 'tiptap'
 import { log } from 'maglev-controllers/utils'
 
 const MaglevLink = Link.extend({
@@ -34,8 +34,8 @@ const MaglevLink = Link.extend({
 })
 
 export default class extends Controller {
-  static targets = ['editor', 'hiddenInput', 'button', 'blockButton']
-  static values = { inputName: String, content: String, lineBreak: Boolean, editLinkPath: String }
+  static targets = ['editor', 'hiddenInput', 'button', 'blockButton', 'tableButton']
+  static values = { inputName: String, content: String, lineBreak: Boolean, tables: Boolean, formats: Array, editLinkPath: String }
 
   connect() {
     this.buildEditor()
@@ -59,6 +59,7 @@ export default class extends Controller {
 
         // Block buttons
         this.toggleBlockButtonState()
+        this.toggleTableButtonState()
       },
       onUpdate: ({ editor }) => {
         const content = this.getHTML(editor)
@@ -67,6 +68,7 @@ export default class extends Controller {
       }
     })
     this.toggleBlockButtonState()
+    this.toggleTableButtonState()
   }
 
   disconnect() {
@@ -74,10 +76,19 @@ export default class extends Controller {
     this.editor = null
   }
 
+  // Only the formats the setting offers are in the editor, so what is pasted into it loses the others too
   buildExtensions() {
+    const marks = {
+      bold: Bold,
+      italic: Italic,
+      underline: Underline,
+      strikethrough: Strike,
+      superscript: Superscript,
+      link: MaglevLink.configure({ openOnClick: false, target: null }),
+    }
     const extensions = [
-      Document, Text, Paragraph, History, Bold, Italic, Underline, Strike, Superscript,
-      MaglevLink.configure({ openOnClick: false, target: null }),
+      Document, Text, Paragraph, History,
+      ...Object.entries(marks).filter(([name]) => this.offers(name)).map(([, mark]) => mark),
     ]
     // Line break (ie: <br> instead of <p>)
     if (this.lineBreakValue) {
@@ -90,12 +101,28 @@ export default class extends Controller {
       })
       extensions.push(customHardBreak)
     } else {
-      extensions.push(
-        Blockquote, CodeBlock, ListItem, BulletList, OrderedList,
-        Heading.configure({ levels: [2, 3, 4] })
-      )
+      extensions.push(...this.blockExtensions())
+      if (this.tablesValue) {
+        extensions.push(Table.configure({ resizable: false }), TableRow, TableHeader, TableCell)
+      }
     }
     return extensions
+  }
+
+  blockExtensions() {
+    const extensions = []
+    if (this.offers('blockquote')) extensions.push(Blockquote)
+    if (this.offers('code_block')) extensions.push(CodeBlock)
+    if (this.offers('unordered_list') || this.offers('ordered_list')) extensions.push(ListItem)
+    if (this.offers('unordered_list')) extensions.push(BulletList)
+    if (this.offers('ordered_list')) extensions.push(OrderedList)
+    const levels = [2, 3, 4].filter(level => this.offers(`heading_${level}`))
+    if (levels.length) extensions.push(Heading.configure({ levels }))
+    return extensions
+  }
+
+  offers(format) {
+    return this.formatsValue.includes(format)
   }
 
   getHTML(editor) {
@@ -174,6 +201,43 @@ export default class extends Controller {
   toggleCodeBlock() {
     this.editor.commands.toggleCodeBlock()
     this.toggleBlockButtonState()
+  }
+
+  // Table buttons
+
+  insertTable() {
+    this.editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()
+  }
+
+  addRowAfter() {
+    this.editor.chain().focus().addRowAfter().run()
+  }
+
+  addColumnAfter() {
+    this.editor.chain().focus().addColumnAfter().run()
+  }
+
+  deleteRow() {
+    this.editor.chain().focus().deleteRow().run()
+  }
+
+  deleteColumn() {
+    this.editor.chain().focus().deleteColumn().run()
+  }
+
+  deleteTable() {
+    this.editor.chain().focus().deleteTable().run()
+  }
+
+  // A table can't be inserted within another, and the other table buttons act on the table the cursor is in
+  toggleTableButtonState() {
+    if (!this.tablesValue) return
+
+    const inTable = this.editor.isActive('table')
+    this.buttonTargets.forEach(button => {
+      if (button.dataset.name === 'table') button.classList.toggle('hidden', inTable)
+    })
+    this.tableButtonTargets.forEach(button => button.classList.toggle('hidden', !inTable))
   }
 
   toggleButtonState(name, isActive) {

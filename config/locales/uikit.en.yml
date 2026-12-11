@@ -10,5 +10,12 @@ en:
         link:
           placeholder: "Please click to select a link"
           text_placeholder: "Enter the text of the link"
+        richtext:
+          insert_table: "Insert a table"
+          add_row: "Add a row below"
+          add_column: "Add a column to the right"
+          delete_row: "Delete the row"
+          delete_column: "Delete the column"
+          delete_table: "Delete the table"
         combobox:
           placeholder: "Select an item"
