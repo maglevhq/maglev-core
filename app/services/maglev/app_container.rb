@@ -76,6 +76,7 @@ module Maglev
     dependency :has_unpublished_changes,    class: Maglev::HasUnpublishedChanges
     dependency :publish,                    class: Maglev::PublishService
     dependency :discard_page_draft,         class: Maglev::DiscardPageDraftService
+    dependency :unpublish_page,             class: Maglev::UnpublishPageService
 
     def call
       self

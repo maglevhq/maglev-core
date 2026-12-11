@@ -17,10 +17,16 @@ module Maglev
         raise # Let the main app handle this one
       rescue ActiveRecord::StaleObjectError
         handle_stale_object
+      rescue Maglev::Errors::InvalidContent => e
+        handle_invalid_content(e)
       rescue StandardError => e
+        handle_standard_error(e)
+      end
+
+      def handle_standard_error(error)
         respond_to do |format|
-          format.turbo_stream { render_turbo_stream_standard_error(e) }
-          format.html { raise(e) }
+          format.turbo_stream { render_turbo_stream_standard_error(error) }
+          format.html { raise(error) }
         end
       end
 
@@ -28,6 +34,16 @@ module Maglev
         respond_to do |format|
           format.turbo_stream { render 'maglev/editor/shared/errors/stale_object_error', status: :conflict }
           format.html { redirect_to editor_root_path }
+        end
+      end
+
+      def handle_invalid_content(error)
+        respond_to do |format|
+          format.turbo_stream do
+            render 'maglev/editor/shared/errors/invalid_content',
+                   locals: { problems: error.problems, action: error.action }, status: :unprocessable_content
+          end
+          format.html { raise(error) }
         end
       end
 

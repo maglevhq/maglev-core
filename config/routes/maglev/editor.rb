@@ -43,5 +43,5 @@ scope ':locale/:page_id' do
 
   resource :style, controller: :style, only: %i[edit update]
 
-  resource :publication, controller: :publication, only: :create
+  resource :publication, controller: :publication, only: %i[create destroy]
 end

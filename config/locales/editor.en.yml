@@ -17,6 +17,8 @@ en:
           discard_draft: "Discard draft"
           discard_draft_confirm: "Are you sure you want to discard the draft changes?"
           publish_confirm: "Are you sure you want to publish this page?"
+          unpublish: "Unpublish"
+          unpublish_confirm: "Are you sure you want to unpublish this page? Its address will no longer answer, but you can publish it again."
         save_button:
           default: "Save"
           in_progress: "Saving..."
@@ -218,6 +220,15 @@ en:
           title: "Sorry about that 🙇"
           message: "You're not permitted to do this. Check with your administrator."
           button: "Close"
+        invalid_content:
+          publish:
+            title: "This page can't be published yet"
+            message: "Fix these first, then publish again."
+            button: "Close"
+          unpublish:
+            title: "This page can't be unpublished yet"
+            message: "Fix these first, then unpublish again."
+            button: "Close"
         standard_error:
           title: "Oops 😬"
           message: "Something went wrong. Please try again later or contact support."
