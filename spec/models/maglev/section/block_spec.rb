@@ -22,4 +22,15 @@ describe Maglev::Section::Block do
       it { is_expected.to eq false }
     end
   end
+
+  describe '.build' do
+    subject { described_class.build(hash, section: nil) }
+
+    # as the theme's YAML gives it
+    let(:hash) { { name: 'Menu item', type: 'menu_item', limit: 8, settings: [], children_limit: 4 }.stringify_keys }
+
+    it 'keeps the keys it does not know as its options' do
+      expect(subject.options).to eq({ children_limit: 4 }.stringify_keys)
+    end
+  end
 end
