@@ -5,6 +5,8 @@ module Maglev
     include Maglev::RenderingConcern
     include Maglev::JsonConcern
     include Maglev::ContentLocaleConcern
+    # The preview draws the draft, so it answers only those the editor answers.
+    include Maglev::AuthenticationConcern
 
     before_action :fetch_maglev_site
     around_action :extract_content_locale
