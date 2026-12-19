@@ -225,6 +225,19 @@ describe Maglev::FetchSectionsContentService do
                                    }
                                  ], 0])
       end
+
+      # A request can fetch the sections again after rendering them (a helper in the layout, for
+      # instance); the services of a request share the site scoped store.
+      it 'still returns the site scoped settings once the sections have been rendered' do
+        sections, = subject
+        Maglev::PageComponent.new(
+          site: site, theme: theme, page: page, page_sections: sections,
+          context: { templates_root_path: 'theme', config: nil, rendering_mode: :live }
+        ).sections
+
+        sections, = service.call(handle: handle, page: page, locale: :en)
+        expect(sections.first['settings']).to eq([{ 'id' => 'logo', 'value' => 'logo.png' }])
+      end
     end
   end
   # rubocop:enable Style/StringHashKeys
