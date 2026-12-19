@@ -37,7 +37,7 @@ module Maglev
         SectionComponent,
         parent: self,
         definition: definition,
-        attributes: attributes.deep_transform_keys! { |k| k.to_s.underscore.to_sym },
+        attributes: attributes.deep_transform_keys { |k| k.to_s.underscore.to_sym },
         templates_root_path: templates_root_path,
         rendering_mode: rendering_mode
       )
