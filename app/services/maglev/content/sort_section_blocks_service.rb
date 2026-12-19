@@ -43,9 +43,19 @@ module Maglev
       end
 
       def sort_section_blocks(source)
-        find_blocks(source)&.sort_by! do |block|
-          block['parent_id'] == parent_id ? block_ids.index(block['id']) || Float::INFINITY : -1
+        blocks = find_blocks(source)
+        return if blocks.nil?
+
+        # sort_by! is not stable, the original index keeps the order of the blocks sharing the same position
+        blocks.sort_by!.with_index do |block, index|
+          [new_position_of(block), index]
         end
+      end
+
+      def new_position_of(block)
+        return -1 if block['parent_id'] != parent_id
+
+        block_ids.index(block['id']) || Float::INFINITY
       end
     end
   end
