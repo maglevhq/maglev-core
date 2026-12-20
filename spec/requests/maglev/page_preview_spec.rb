@@ -58,6 +58,11 @@ RSpec.describe 'Maglev::PagePreviewController', type: :request do
         get '/maglev/preview/contact'
         expect(response).to redirect_to('/maglev/preview/contact-us')
       end
+
+      it 'keeps the query string when redirecting' do
+        get '/maglev/preview/contact?utm_source=newsletter'
+        expect(response).to redirect_to('/maglev/preview/contact-us?utm_source=newsletter')
+      end
     end
   end
 
