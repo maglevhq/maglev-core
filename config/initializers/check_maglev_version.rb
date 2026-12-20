@@ -23,6 +23,9 @@ Rails.application.config.after_initialize do
     # rubocop:enable Rails/Exit
   end
 
+  # The server can boot before the database is migrated, such as on an empty database a deploy prepares afterwards
+  next unless Maglev::Page.table_exists? && Maglev::Page.column_names.include?('layout_id')
+
   page = Maglev::Page.first
   if page && page.layout_id.blank?
     # rubocop:disable Rails/Exit
