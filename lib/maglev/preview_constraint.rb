@@ -4,7 +4,9 @@ require 'uri'
 
 module Maglev
   class PreviewConstraint
-    CRAWLER_USER_AGENTS = /Googlebot|Twitterbot|facebookexternalhit|LinkedInBot/o
+    CRAWLER_USER_AGENTS = Regexp.union(
+      %w[Googlebot Twitterbot facebookexternalhit LinkedInBot bingbot meta-externalagent Pingdom UptimeRobot]
+    )
 
     attr_reader :preview_host
 
