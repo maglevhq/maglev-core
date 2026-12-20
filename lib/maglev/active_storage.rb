@@ -16,8 +16,7 @@ module Maglev
       # - with `run_after_transaction_callbacks_in_order_defined` (load_defaults 7.1+),
       #   it has to be appended. Since Rails 8.1.4, `prepend: true` really runs it first
       #   (before the upload), raising ActiveStorage::FileNotFoundError.
-      after_commit :save_metadata_now, on: :create,
-                                       prepend: !::ActiveRecord.run_after_transaction_callbacks_in_order_defined
+      after_commit :save_metadata_now, on: :create, prepend: legacy_after_commit_order?
 
       delegate :url, :download, to: :file
     end
@@ -38,6 +37,10 @@ module Maglev
     # rubocop:enable Metrics/AbcSize
 
     module ClassMethods
+      def legacy_after_commit_order?
+        !::ActiveRecord.run_after_transaction_callbacks_in_order_defined
+      end
+
       def optimized
         all.with_attached_file
       end
