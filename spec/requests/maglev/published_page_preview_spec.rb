@@ -69,6 +69,38 @@ RSpec.describe 'Maglev::PublishedPagePreviewController', type: :request do
           expect(response.body).to include('<title>Default - Home</title>')
         end
       end
+
+      describe 'Given Bing crawls it' do
+        let(:user_agent) { 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' }
+        it 'renders the index page' do
+          get '/index', headers: headers
+          expect(response.body).to include('<title>Default - Home</title>')
+        end
+      end
+
+      describe 'Given Meta crawls it' do
+        let(:user_agent) { 'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)' }
+        it 'renders the index page' do
+          get '/index', headers: headers
+          expect(response.body).to include('<title>Default - Home</title>')
+        end
+      end
+
+      describe 'Given Pingdom monitors it' do
+        let(:user_agent) { 'Pingdom.com_bot_version_1.4_(http://www.pingdom.com/)' }
+        it 'renders the index page' do
+          get '/index', headers: headers
+          expect(response.body).to include('<title>Default - Home</title>')
+        end
+      end
+
+      describe 'Given UptimeRobot monitors it' do
+        let(:user_agent) { 'Mozilla/5.0+(compatible; UptimeRobot/2.0; http://www.uptimerobot.com/)' }
+        it 'renders the index page' do
+          get '/index', headers: headers
+          expect(response.body).to include('<title>Default - Home</title>')
+        end
+      end
     end
 
     context 'rendering a page from its old path' do
