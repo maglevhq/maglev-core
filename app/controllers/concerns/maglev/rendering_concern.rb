@@ -12,6 +12,7 @@ module Maglev
 
     def render_maglev_page
       fetch_maglev_page_content
+      return if performed?
 
       verify_canonical_path and return
 

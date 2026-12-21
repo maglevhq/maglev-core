@@ -16,9 +16,15 @@ module Maglev
       fetch_maglev_theme
       fetch_maglev_page
 
-      raise ActionController::RoutingError, 'Maglev page not found' unless fetch_maglev_page
+      return content_not_found! unless fetch_maglev_page
 
       fetch_maglev_page_sections
+    end
+
+    # Answers a request for a page that doesn't exist, or isn't published. Override it to answer in another way, such
+    # as by redirecting to another address: the page isn't rendered once it has responded.
+    def content_not_found!
+      raise ActionController::RoutingError, 'Maglev page not found'
     end
 
     def fetch_maglev_site
