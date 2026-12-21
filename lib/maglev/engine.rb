@@ -9,6 +9,11 @@ module Maglev
   class Engine < ::Rails::Engine
     isolate_namespace Maglev
 
+    # Read while the engine's initializers run, before the host's config/initializers, so a host that keeps its theme
+    # elsewhere sets it in config/application.rb: `config.maglev.theme_path = 'sites/website/app/theme'`.
+    config.maglev = ActiveSupport::OrderedOptions.new
+    config.maglev.theme_path = 'app/theme'
+
     config.generators do |g|
       g.test_framework :rspec
       g.fixture_replacement :factory_bot
@@ -23,7 +28,7 @@ module Maglev
       next unless Maglev.theme_reloader_enabled?
 
       require_relative './theme_filesystem_loader'
-      theme_path = Rails.root.join('app/theme')
+      theme_path = Maglev.theme_path
       theme_reloader = app.config.file_watcher.new([], { theme_path.to_s => ['.yml', 'yml'] }) do
         theme_loader = Maglev::ThemeFilesystemLoader.new(
           Maglev.services(context: nil).fetch_section_screenshot_path

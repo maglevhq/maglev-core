@@ -12,7 +12,7 @@ module Maglev
       end
 
       def section_file_path(section)
-        "<RailsRoot>/app/theme/sections/#{section.id}.yml"
+        "<RailsRoot>/#{Rails.application.config.maglev.theme_path}/sections/#{section.id}.yml"
       end
 
       def section_template_path(section)

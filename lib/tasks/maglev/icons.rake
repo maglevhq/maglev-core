@@ -40,7 +40,7 @@ namespace :maglev do
       icons_yaml = icons_yaml.join("\n")
 
       # Append to theme.yml
-      theme_file = Rails.root.join('app/theme/theme.yml')
+      theme_file = Maglev.theme_path.join('theme.yml')
 
       if File.exist?(theme_file)
         # Read the current content
@@ -96,7 +96,7 @@ namespace :maglev do
       icons_yaml = icons_yaml.join("\n")
 
       # Append to theme.yml
-      theme_file = Rails.root.join('app/theme/theme.yml')
+      theme_file = Maglev.theme_path.join('theme.yml')
 
       if File.exist?(theme_file)
         # Read the current content
