@@ -12,7 +12,8 @@ module Maglev
       private
 
       def source_lock_version
-        sections_store.lock_version || 0
+        store = @section.site_scoped? ? Maglev::SectionsContentStore.site_scoped : sections_store
+        store.lock_version || 0
       end
     end
   end
