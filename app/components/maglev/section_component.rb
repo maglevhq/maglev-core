@@ -44,7 +44,14 @@ module Maglev
     end
 
     def tag_data
+      return {} if live?
+
       { maglev_section_id: id, maglev_section_type: type, maglev_section_lock_version: lock_version }
+    end
+
+    # A published page is drawn for its visitors, not the editor, so it carries none of the editor's data attributes
+    def live?
+      rendering_mode == :live
     end
 
     def blocks

@@ -6,7 +6,7 @@ module Maglev
       include ::Maglev::Inspector
 
       extend Forwardable
-      def_delegators :scope, :site, :config, :page
+      def_delegators :scope, :site, :config, :page, :live?
 
       attr_accessor :scope, :content, :setting
 
@@ -19,11 +19,15 @@ module Maglev
 
       # rubocop:disable Rails/OutputSafety
       def dom_data
+        return '' if live?
+
         "data-maglev-id=\"#{tag_id}\"".html_safe
       end
       # rubocop:enable Rails/OutputSafety
 
       def tag_data
+        return {} if live?
+
         { maglev_id: tag_id }
       end
 
