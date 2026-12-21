@@ -21,6 +21,24 @@ describe Maglev::Content::DeleteSectionBlockService do
     expect { subject }.to change(page.sections.dig(1, 'blocks'), :size).by(-1)
   end
 
+  describe 'When the block has children in the tree' do
+    let(:page) { create(:page, :with_navbar) }
+    let(:section_id) { page.sections.dig(0, 'id') }
+    let(:block_id) { 'menu-item-1' }
+
+    before do
+      grandchild = { id: 'menu-item-1-1-1', parent_id: 'menu-item-1-1', type: 'menu_item', settings: [] }
+      site.sections = [page.sections[0]]
+      site.sections.dig(0, 'blocks') << grandchild.stringify_keys
+      site.save!
+    end
+
+    it 'deletes the block with its children and theirs' do
+      subject
+      expect(site.reload.sections.dig(0, 'blocks').map { |block| block['id'] }).to eq(%w[menu-item-0])
+    end
+  end
+
   context 'Given the page has been modified while deleting the block' do
     let(:lock_version) { 1 }
 
