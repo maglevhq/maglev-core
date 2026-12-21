@@ -25,6 +25,10 @@ module Maglev
       true
     end
 
+    def og_type
+      Maglev::Page::OG_TYPES.first
+    end
+
     def sections
       []
     end

@@ -12,7 +12,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 20_260_114_112_058) do
+ActiveRecord::Schema[8.1].define(version: 20_261_207_072_147) do
   create_table 'accounts', charset: 'utf8mb4', collation: 'utf8mb4_unicode_ci', force: :cascade do |t|
     t.datetime 'created_at', null: false
     t.string 'email'
@@ -78,6 +78,7 @@ ActiveRecord::Schema[8.1].define(version: 20_260_114_112_058) do
     t.text 'og_description_translations', size: :long, collation: 'utf8mb4_bin'
     t.text 'og_image_url_translations', size: :long, collation: 'utf8mb4_bin'
     t.text 'og_title_translations', size: :long, collation: 'utf8mb4_bin'
+    t.string 'og_type'
     t.datetime 'published_at', precision: nil
     t.text 'published_payload', size: :long, collation: 'utf8mb4_bin'
     t.text 'sections_translations', size: :long, collation: 'utf8mb4_bin'

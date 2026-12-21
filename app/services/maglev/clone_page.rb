@@ -37,7 +37,8 @@ module Maglev
         meta_description_translations: page.meta_description_translations,
         og_title_translations: page.og_title_translations,
         og_description_translations: page.og_description_translations,
-        og_image_url_translations: page.og_image_url_translations
+        og_image_url_translations: page.og_image_url_translations,
+        og_type: page.og_type
       }
     end
 

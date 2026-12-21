@@ -3,6 +3,8 @@
 
   <%= f.textarea :meta_description, max_length: 155, rows: 5 %>
 
+  <%= f.select :og_type, Maglev::Page::OG_TYPES.map { |type| [t("maglev.editor.pages.form.og_types.#{type}"), type] } %>
+
   <%= f.textarea :og_title, max_length: 60, rows: 2 %>
 
   <%= f.textarea :og_description, max_length: 155, rows: 5 %>

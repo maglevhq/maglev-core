@@ -6,7 +6,7 @@
 #
 # This is not applied to a real database in lookbook_host; no db:migrate required.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_14_112058) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_072147) do
   create_table "accounts", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email"
@@ -69,6 +69,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_14_112058) do
     t.jsonb "og_description_translations", default: {}
     t.jsonb "og_image_url_translations", default: {}
     t.jsonb "og_title_translations", default: {}
+    t.string "og_type"
     t.datetime "published_at", precision: nil
     t.jsonb "published_payload", default: {}
     t.jsonb "sections_translations", default: {}

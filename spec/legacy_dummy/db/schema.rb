@@ -12,7 +12,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 20_260_114_112_058) do
+ActiveRecord::Schema[7.2].define(version: 20_261_207_072_147) do
   # These are extensions that must be enabled in order to support this database
   enable_extension 'plpgsql'
 
@@ -80,6 +80,7 @@ ActiveRecord::Schema[7.2].define(version: 20_260_114_112_058) do
     t.jsonb 'og_description_translations', default: {}
     t.jsonb 'og_image_url_translations', default: {}
     t.jsonb 'og_title_translations', default: {}
+    t.string 'og_type'
     t.datetime 'published_at', precision: nil
     t.jsonb 'published_payload', default: {}
     t.jsonb 'sections_translations', default: {}

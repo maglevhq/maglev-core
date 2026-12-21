@@ -74,6 +74,9 @@ ar:
             main: "الرئيسية"
             seo: "تحسين محركات البحث"          
           layout_prompt: "اختر التخطيط"
+          og_types:
+            website: "موقع ويب"
+            article: "مقال"
       sections:
         breadcrumb: "الأقسام"
         index:

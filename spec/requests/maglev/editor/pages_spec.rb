@@ -89,6 +89,11 @@ describe 'Maglev::Editor::Pages', type: :request do
       expect(response.status).to eq(303)
       expect(home_page.reload.title).to eq('Home page [UPDATED]')
     end
+
+    it 'sets its og:type' do
+      put "/maglev/editor/en/#{home_page.id}/pages/#{home_page.id}", params: { page: { og_type: 'article' } }
+      expect(home_page.reload.og_type).to eq('article')
+    end
   end
 
   describe 'DELETE /maglev/editor/:context/pages/:id' do

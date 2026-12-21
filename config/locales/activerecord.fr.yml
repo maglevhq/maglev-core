@@ -13,6 +13,7 @@ fr:
         og_title: "og:title"
         og_description: "og:description"
         og_image_url: "og:image"
+        og_type: "og:type"
     errors:
       models:
         maglev/page_path:
