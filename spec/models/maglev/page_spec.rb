@@ -120,6 +120,16 @@ RSpec.describe Maglev::Page, type: :model do
         expect(described_class.by_id_or_path('index').count).to eq 1
       end
     end
+
+    describe '.published' do
+      let!(:published_page) { create(:page, :published) }
+
+      before { create(:page, title: 'About us', path: 'about-us') }
+
+      it 'returns only the pages that have been published' do
+        expect(described_class.published).to contain_exactly(published_page)
+      end
+    end
   end
 end
 

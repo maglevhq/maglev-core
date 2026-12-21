@@ -68,5 +68,30 @@ describe Maglev::Content::SortSectionBlocksService do
         end
       }.to ['Home', 'About us', 'Our office', 'Our team']
     end
+
+    context 'Given 10 menu items with 2 sub menu items each' do
+      # with only a few blocks, the bug (sort_by! not being stable) doesn't show up
+      let!(:page) do
+        blocks = (1..10).flat_map do |i|
+          [
+            { id: "menu-#{i}", type: 'menu_item', settings: [] },
+            { id: "menu-#{i}-a", type: 'menu_item', parent_id: "menu-#{i}", settings: [] },
+            { id: "menu-#{i}-b", type: 'menu_item', parent_id: "menu-#{i}", settings: [] }
+          ]
+        end
+        create(:page, sections: [{ id: 'navbar', type: 'navbar', settings: [], blocks: blocks }])
+      end
+      let(:parent_id) { nil }
+      let(:block_ids) { (1..10).map { |i| "menu-#{i}" }.reverse }
+
+      it "doesn't change the order of the sub menu items" do
+        subject
+        blocks = page.reload.sections.dig(0, 'blocks')
+        (1..10).each do |i|
+          sub_menu_item_ids = blocks.select { |block| block['parent_id'] == "menu-#{i}" }.pluck('id')
+          expect(sub_menu_item_ids).to eq(["menu-#{i}-a", "menu-#{i}-b"])
+        end
+      end
+    end
   end
 end
