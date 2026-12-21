@@ -33,6 +33,7 @@ module Maglev
         c.asset_host = Rails.application.config.asset_host
         c.ui_locale = nil
         c.back_action = nil
+        c.sidebar_links = []
         c.services = {}
         c.default_site_locales = [{ label: 'English', prefix: 'en' }]
         c.is_authenticated = ->(_site) { !Rails.env.production? }

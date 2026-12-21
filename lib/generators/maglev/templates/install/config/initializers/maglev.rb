@@ -29,6 +29,15 @@ Maglev.configure do |config|
   # config.back_action = :my_account_path # name of the route in your Rails application
   # config.back_action = ->(site) { redirect_to main_app.my_account_path(site_id: site.id) }
 
+  # Extra links in the Editor's sidebar, to pages of your application. Each needs a label (a String or a Proc), the
+  # name of one of the Editor's icons and a path: a url, the name of a route in your Rails application or a Proc. A
+  # link with `position: :bottom` sits above the link leaving the Editor rather than below the Editor's own links.
+  # config.sidebar_links = [
+  #   { label: 'Products', icon: 'archive_stack', path: :products_path },
+  #   { label: 'Settings', icon: 'settings', path: ->(site) { main_app.settings_path(site_id: site.id) },
+  #     position: :bottom }
+  # ]
+
   # I18n locale used in the Editor UI (by default, I18n.locale will be used)
   # config.ui_locale = 'fr' # make sure your locale has been registered in Rails.
   # config.ui_locale = :find_my_locale # name of any protected method from your Rails application controller

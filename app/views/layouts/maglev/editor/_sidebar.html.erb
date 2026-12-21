@@ -35,6 +35,18 @@
   }
 ) %>
 
+<% maglev_editor_sidebar_links.each do |link| %>
+  <% sidebar.with_link(
+    path: link[:path],
+    icon: link[:icon],
+    label: link[:label],
+    options: {
+      position: link[:position],
+      data: { turbo: false }
+    }
+  ) %>
+<% end %>
+
 <% sidebar.with_link(
   path: editor_leave_path, 
   icon: 'logout',
