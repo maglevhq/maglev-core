@@ -40,6 +40,17 @@ describe 'Maglev::Editor::Assets', type: :request do
           expect(response).to be_created
         end.to change(Maglev::Asset, :count).by(1)
       end
+
+      it 'refuses an image larger than the size allowed' do
+        Maglev.config.asset_max_byte_size = 1
+        expect do
+          post '/maglev/editor/assets',
+               params: { asset: { file: fixture_file_upload('spec/fixtures/files/asset.jpg', 'image/jpeg') } }
+          expect(response).to have_http_status(:unprocessable_content)
+        end.not_to change(Maglev::Asset, :count)
+      ensure
+        Maglev.config.asset_max_byte_size = 2_048_144
+      end
     end
 
     describe 'DELETE /maglev/editor/assets/:id' do

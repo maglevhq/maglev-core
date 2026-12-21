@@ -57,6 +57,13 @@ Maglev.configure do |config|
   # config.uploader = 'Maglev::Shrine::Uploader'
   config.uploader = :active_storage
 
+  # Largest file, in bytes, an editor may upload (2 MB by default; nil for no limit).
+  # Checked by the uploader in the browser and by Maglev::Asset when the file is saved.
+  # config.asset_max_byte_size = 20.megabytes
+
+  # Content types an editor may upload (any image by default).
+  # config.asset_content_types = %w[image/jpeg image/png image/webp image/gif image/svg+xml]
+
   # Collections mapping (https://docs.maglev.dev/guides/setup-collections)
   # config.collections = {
   #   products: {

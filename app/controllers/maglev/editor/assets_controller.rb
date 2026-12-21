@@ -17,7 +17,9 @@ module Maglev
       end
 
       def create
-        resources.create!(asset_params)
+        asset = resources.new(asset_params)
+        return head :unprocessable_content unless asset.save
+
         flash[:notice] = flash_t(:success, count: params[:number_of_assets].presence || 1)
         head :created, location: editor_assets_path
       end

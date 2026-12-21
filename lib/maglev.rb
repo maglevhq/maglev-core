@@ -43,6 +43,8 @@ module Maglev
         c.parent_controller = 'ApplicationController'
         c.tailwindcss_folders = []
         c.pagination = ::Maglev::DEFAULT_PAGINATION.dup
+        c.asset_max_byte_size = 2_048_144
+        c.asset_content_types = nil # any image
       end
     end
     # rubocop:enable Metrics/MethodLength, Metrics/AbcSize
@@ -67,6 +69,17 @@ module Maglev
       else
         raise "Invalid or not set uploader: #{config.uploader}"
       end
+    end
+
+    # The content types an editor may upload, as a file input's accept attribute takes them
+    def asset_accept
+      config.asset_content_types&.join(',') || 'image/*'
+    end
+
+    def accepted_asset_type?(content_type)
+      return content_type.to_s.start_with?('image/') if config.asset_content_types.nil?
+
+      config.asset_content_types.include?(content_type)
     end
 
     def uploader_proxy_controller_name
