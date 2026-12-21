@@ -22,7 +22,7 @@
                 delete: editor_page_path(page.id, **query_params, **maglev_editing_route_context)
               },
               live_url: maglev_page_live_url(page),
-              without_actions: page.index? ? [:delete] : []
+              without_actions: page.index? || page.published? ? [:delete] : []
             ) %>
           <% end %>
         <% end %>

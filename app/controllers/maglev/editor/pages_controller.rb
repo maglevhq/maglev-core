@@ -47,12 +47,18 @@ module Maglev
       end
 
       def destroy
+        return redirect_to_pages(alert: flash_t(:published)) if @page.published?
+
         @page.destroy!
-        redirect_to editor_pages_path(**query_params, **maglev_editing_route_context(page: maglev_home_page)),
-                    notice: flash_t(:success), status: :see_other
+        redirect_to_pages(notice: flash_t(:success))
       end
 
       private
+
+      def redirect_to_pages(**flash)
+        redirect_to editor_pages_path(**query_params, **maglev_editing_route_context(page: maglev_home_page)),
+                    status: :see_other, **flash
+      end
 
       def set_page
         @page = maglev_page_resources.find(params[:id])

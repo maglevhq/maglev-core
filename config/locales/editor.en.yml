@@ -252,6 +252,7 @@ en:
             error: "Failed!"
           destroy:
             success: "Deleted!"
+            published: "Unpublish the page before deleting it."
           clone:
             create:
               success: "Cloned!"
