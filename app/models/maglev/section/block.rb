@@ -6,7 +6,7 @@ class Maglev::Section::Block
   include ActiveModel::Model
 
   ## attributes ##
-  attr_accessor :name, :type, :settings, :root, :accept, :limit, :section
+  attr_accessor :name, :type, :settings, :root, :accept, :limit, :section, :options
 
   ## validation ##
   validates :name, :type, presence: true
@@ -48,6 +48,7 @@ class Maglev::Section::Block
     new(
       **attributes.merge(
         settings: Maglev::Section::Setting.build_many(hash['settings']),
+        options: hash.except('name', 'type', 'accept', 'root', 'limit', 'settings'),
         section: section
       )
     )
