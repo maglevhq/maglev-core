@@ -7,6 +7,7 @@ fr:
           replace_button: "Remplacer l'image"
           clear_button: "Effacer"
           alt_text_placeholder: "Texte alternatif pour aider les moteurs de recherche"
+          focal_point_hint: "Cliquez sur l'image pour choisir la partie qui reste visible quand elle est recadrée."
         link:
           placeholder: "Veuillez cliquer pour sélectionner un lien"
           text_placeholder: "Entrez le texte du lien"

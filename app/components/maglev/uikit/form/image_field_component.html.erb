@@ -24,6 +24,12 @@
     <% else %>
       <%= hidden_field_tag name, value, data: { uikit_form_image_field_target: "hiddenUrlInput" } %>
     <% end %>
+    <% if focal_point? %>
+      <%= hidden_field_tag focal_point[:x_name], focal_point[:x], id: nil,
+            data: { uikit_form_image_field_target: "hiddenFocalXInput" } %>
+      <%= hidden_field_tag focal_point[:y_name], focal_point[:y], id: nil,
+            data: { uikit_form_image_field_target: "hiddenFocalYInput" } %>
+    <% end %>
 
     <div class="hidden group-[.none]/image:block">
       <div class="flex items-center justify-center bg-gray-100 h-48 rounded">
@@ -44,9 +50,19 @@
           class="h-full w-full object-contain rounded" 
           data-controller="broken-image"
           data-uikit-form-image-field-target="image"
+          <% if focal_point? %>
+            style="cursor: crosshair"
+            data-action="click->uikit-form-image-field#setFocalPoint load->uikit-form-image-field#placeFocalPointMarker"
+          <% end %>
         />
+        <% if focal_point? %>
+          <span
+            class="absolute w-4 h-4 rounded-full border-2 border-white bg-editor-primary shadow pointer-events-none hidden"
+            data-uikit-form-image-field-target="focalPointMarker"
+          ></span>
+        <% end %>
         <div
-          class="flex items-center justify-center py-3 px-2 absolute bg-black/75 bottom-0 w-full text-white text-xs cursor-default rounded-b hidden"
+          class="flex items-center justify-center py-3 px-2 absolute bg-black/75 bottom-0 w-full text-white text-xs cursor-default rounded-b hidden<%= ' pointer-events-none' if focal_point? %>"
           data-transition-target="revealable"
           data-transition-enter="ease-out duration-100"
           data-transition-enter-start="translate-y-4 opacity-0"
@@ -55,7 +71,7 @@
           data-transition-leave-start="translate-y-0 opacity-100"
           data-transition-leave-end="translate-y-4 opacity-0"
         >
-          <div class="flex items-center gap-6">
+          <div class="flex items-center gap-6 pointer-events-auto">
             <button 
               type="button" 
               class="flex items-center justify-center flex-col cursor-pointer" 
@@ -80,6 +96,10 @@
           </div>
         </div>
       </div>
+
+      <% if focal_point? %>
+        <p class="mt-1 text-xs text-gray-500"><%= t('maglev.uikit.form.image_field.focal_point_hint') %></p>
+      <% end %>
 
       <% if alt_text? %>
         <div class="space-y-1 flex flex-col mt-2">

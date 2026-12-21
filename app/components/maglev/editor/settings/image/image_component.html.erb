@@ -21,6 +21,12 @@
     alt_text: {
       name: alt_text_input_name,
       value: value&.fetch(:alt_text, nil)
-    }    
+    },
+    focal_point: {
+      x_name: "#{input_name}[focal_x]",
+      y_name: "#{input_name}[focal_y]",
+      x: value&.fetch(:focal_x, nil),
+      y: value&.fetch(:focal_y, nil)
+    }
   ) %>
 <% end %>

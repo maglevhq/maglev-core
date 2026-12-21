@@ -7,6 +7,7 @@ ar:
           replace_button: "استبدال الصورة"
           clear_button: "مسح"
           alt_text_placeholder: "نص بديل لمساعدة محركات البحث"
+          focal_point_hint: "انقر على الصورة لاختيار الجزء الذي يبقى ظاهراً عند قصها."
         link:
           placeholder: "يرجى النقر لاختيار رابط"
           text_placeholder: "أدخل نص الرابط"
